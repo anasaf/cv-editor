@@ -22,7 +22,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // Connexion MongoDB
 await mongoose.connect(MONGO_URI);
-const username="daniel";
+const currentUsername="anas";
 
 
 const CvSchema = new mongoose.Schema({
@@ -45,12 +45,17 @@ const CvSection = mongoose.model("CvSection", CvSchema);
 
 console.log('CvSection', CvSection);
 
-app.get('/about.html', async(req, res) => {
-
-  const docs = await CvSection.findOne({username:username});
-
-  const cv = {};
-
+const cv =  {
+  'education': "",
+  'skills': "",
+  'profile': "",
+  'languages': "",
+  'interests': "",
+  'experience': "",
+  'projects': "",
+  'contact': "",
+}
+function refreshCvData(d){
   cv['education'] = d.education;
   cv['skills'] = d.skills;
   cv['profile'] = d.profile;
@@ -59,7 +64,13 @@ app.get('/about.html', async(req, res) => {
   cv['experience'] = d.experience;
   cv['projects'] = d.projects;
   cv['contact'] = d.contact;
- ;
+}
+
+app.get('/about.html', async(req, res) => {
+
+  const docs = await CvSection.findOne({username: currentUsername});
+
+  refreshCvData(docs);
   res.json(cv);
 
   res.send('about.html')
@@ -87,9 +98,9 @@ app.post("/save-cv", async (req, res) => {
       payload[section]=clean;
     });
     payload['created_at'] =  Date.now();
-    payload['username'] = username;
+    payload['username'] = currentUsername;
 
-    await CvSection.updateOne({username: username},payload,{ upsert: true });
+    await CvSection.updateOne({username: currentUsername},payload,{ upsert: true });
 
     res.json({ success: true });
 
@@ -112,12 +123,12 @@ app.post("/save-cv", async (req, res) => {
 
 // Récupérer CV
 app.get("/get-cv", async (req, res) => {
-  const docs = await CvSection.find();
-  const cv = {};
-  docs.forEach(d => { cv[d.section] = d.content; });
-  res.json(cv);
-});
+  const docs = await CvSection.findOne({username: currentUsername});
 
+  refreshCvData(docs);
+  res.json(cv);
+
+});
 
 // Export PDF via Puppeteer
 app.get("/export-pdf", async (req, res) => {
