@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modèle de CV — Scroll par rubrique</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/bootstrap-icons.css">
+    <script src="assets/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root{
+            --accent: #0d6efd;
+        }
+        html {
+            scroll-behavior: smooth; /* smooth scroll for anchors */
+        }
+        body{
+            background: #f8f9fa;
+        }
+        /* Left navigation */
+        .side-nav{
+            position: sticky;
+            top: 1rem;
+            height: calc(100vh - 2rem);
+            overflow-y: auto;
+        }
+        .nav-link.active{
+            background: linear-gradient(90deg, rgba(13,110,253,0.12), transparent);
+            border-radius: 0.5rem;
+            color: var(--accent) !important;
+            font-weight: 600;
+        }
+        section{
+            padding: 2rem 1rem;
+            margin-bottom: 1rem;
+            background: #fff;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .profile-card{
+            background: linear-gradient(180deg, rgba(13,110,253,0.05), transparent);
+            border-radius: 0.5rem;
+        }
+        /* Print styles */
+        @media print{
+            body{background: #fff}
+            .side-nav, .btn, .no-print{display:none !important}
+            .container{max-width:100%}
+            section{page-break-inside: avoid}
+        }
+    </style>
+</head>
+<body>
+<div class="container py-4">
+    <div class="d-flex align-items-center mb-4">
+        <h1 class="h3 mb-0 me-3">Modèle CV — Anas FOULLOUS</h1>
+        <div class="ms-auto">
+            <a class="btn btn-outline-secondary btn-sm me-2 no-print" href="#print" onclick="window.print();return false;"><i class="bi bi-printer"></i> Imprimer</a>
+            <a class="btn btn-primary btn-sm no-print" href="#contact"><i class="bi bi-envelope"></i> Contact</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Sidebar navigation -->
+        <aside class="col-lg-3 d-none d-lg-block">
+            <nav class="side-nav p-3">
+                <ul class="nav flex-column" id="toc">
+                    <li class="nav-item mb-1"><a class="nav-link" href="#profile">Profil</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link" href="#experience">Expérience</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link" href="#education">Formation</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link" href="#skills">Compétences</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link" href="#projects">Projets</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link" href="#languages">Langues</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link" href="#interests">Centres d'intérêt</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="col-lg-9">
+            <section id="profile" class="mb-3">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-3 text-center">
+                        <img src="https://via.placeholder.com/150" class="rounded-circle img-fluid" alt="Photo">
+                    </div>
+                    <div class="col-md-9">
+                        <div class="profile-card p-3">
+                            <h2 class="h4 mb-1">Prénom Nom</h2>
+                            <p class="mb-1 text-muted">Titre professionnel — Ex: Développeur Full‑Stack</p>
+                            <p class="mb-0">Résumé court (2–3 phrases) présentant votre profil, vos forces et le type de poste recherché.</p>
+                            <div class="mt-2 small text-muted">
+                                <span class="me-3"><i class="bi bi-geo-alt"></i> Ville, Pays</span>
+                                <span class="me-3"><i class="bi bi-phone"></i> +33 6 12 34 56 78</span>
+                                <span><i class="bi bi-envelope"></i> email@exemple.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h3 class="h5">Expérience professionnelle</h3>
+                <hr>
+                <div class="mb-3">
+                    <h4 class="mb-0">Titre du poste — Entreprise</h4>
+                    <div class="text-muted small">Jan 2021 — Présent | Lieu</div>
+                    <ul>
+                        <li>Responsabilité / réalisation importante 1.</li>
+                        <li>Responsabilité / réalisation importante 2.</li>
+                        <li>Résultat mesurable : ex. réduction des coûts de 20%.</li>
+                    </ul>
+                </div>
+
+                <div class="mb-3">
+                    <h4 class="mb-0">Titre du poste — Entreprise</h4>
+                    <div class="text-muted small">Sep 2018 — Déc 2020 | Lieu</div>
+                    <ul>
+                        <li>Responsabilité / réalisation.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="education">
+                <h3 class="h5">Formation</h3>
+                <hr>
+                <div class="mb-3">
+                    <h4 class="mb-0">Diplôme — Établissement</h4>
+                    <div class="text-muted small">2015 — 2018 | Lieu</div>
+                    <p class="mb-0">Mention / spécialité</p>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h3 class="h5">Compétences</h3>
+                <hr>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="mb-1">Techniques</h6>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small"><span>HTML / CSS / JS</span><span>90%</span></div>
+                            <div class="progress" style="height:8px"><div class="progress-bar" role="progressbar" style="width:90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small"><span>React / Vue</span><span>75%</span></div>
+                            <div class="progress" style="height:8px"><div class="progress-bar" role="progressbar" style="width:75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="mb-1">Méthodes & soft skills</h6>
+                        <ul>
+                            <li>Leadership</li>
+                            <li>Gestion de projet (Agile)</li>
+                            <li>Communication</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h3 class="h5">Projets</h3>
+                <hr>
+                <div class="mb-3">
+                    <h5 class="mb-0">Nom du projet</h5>
+                    <div class="text-muted small">Mar 2023</div>
+                    <p>Brève description du projet, rôle joué et technologies utilisées. Lien : <a href="#">github.com/monprojet</a></p>
+                </div>
+            </section>
+
+            <section id="languages">
+                <h3 class="h5">Langues</h3>
+                <hr>
+                <ul>
+                    <li>Français — Langue maternelle</li>
+                    <li>Anglais — Courant (B2/C1)</li>
+                    <li>Espagnol — Intermédiaire</li>
+                </ul>
+            </section>
+
+            <section id="interests">
+                <h3 class="h5">Centres d'intérêt</h3>
+                <hr>
+                <p>Ex : randonnée, photographie, open source, mentoring.</p>
+            </section>
+
+            <section id="contact">
+                <h3 class="h5">Contact</h3>
+                <hr>
+                <p>Vous pouvez me joindre à : <strong>email@exemple.com</strong> • +33 6 12 34 56 78</p>
+                <div class="mt-3">
+                    <a class="btn btn-outline-primary btn-sm me-2" href="#profile"><i class="bi bi-arrow-up"></i> Revenir en haut</a>
+                    <a class="btn btn-primary btn-sm" href="mailto:email@exemple.com"><i class="bi bi-envelope"></i> Envoyer un mail</a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Mobile bottom nav: visible on small screens -->
+        <nav class="col-12 d-lg-none fixed-bottom bg-white border-top py-2 no-print">
+            <div class="container d-flex justify-content-between">
+                <a class="text-center small" href="#profile"><i class="bi bi-person-circle d-block"></i>Profil</a>
+                <a class="text-center small" href="#experience"><i class="bi bi-briefcase d-block"></i>Expérience</a>
+                <a class="text-center small" href="#skills"><i class="bi bi-tools d-block"></i>Compétences</a>
+                <a class="text-center small" href="#contact"><i class="bi bi-envelope d-block"></i>Contact</a>
+            </div>
+        </nav>
+
+    </div>
+</div>
+
+<!-- Bootstrap JS bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Highlight active TOC item on scroll using IntersectionObserver
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('#toc .nav-link');
+
+    const observerOptions = { root: null, rootMargin: '0px 0px -60% 0px', threshold: 0 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const id = entry.target.getAttribute('id');
+            const link = document.querySelector('#toc .nav-link[href="#' + id + '"]');
+            if (entry.isIntersecting) {
+                navLinks.forEach(n => n.classList.remove('active'));
+                if (link) link.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+
+    // Close mobile keyboard-friendly behavior: ensure focus after clicking anchor
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', () => { window.scrollBy(0, -12); });
+    });
+</script>
+</body>
+</html>

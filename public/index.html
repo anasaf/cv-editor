@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Éditeur CV — Anas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+     body {
+            background-color: #f8f9fa;
+        }
+        .section-title {
+            border-bottom: 2px solid #0d6efd;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+        }
+        .contact-info i {
+            margin-right: 8px;
+        }
+
+        .editor { border: 2px dashed #0d6efd; padding: 10px; border-radius: 8px; min-height: 100px; background: #fff; }
+    .preview { background: #fff; border-radius: 8px; padding: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+    <header class="text-center mb-5">
+        <h1 class="mb-0">Anas FOULLOUS</h1>
+        <p class="text-muted">Ingenieur d'études</p>
+        <div class="contact-info mt-3">
+            <p>
+                <i class="bi bi-envelope"></i> <a href="mailto:anas.foullous@gmail.com">anas.foullous@gmail.com</a> |
+                <i class="bi bi-telephone"></i> 06 78 90 22 14 |
+                <i class="bi bi-geo-alt"></i> Paris, FRANCE |
+                <i class="bi bi-globe"></i> <a href="https://www.anasfoullous.com" target="_blank">anasfoullous.com</a>
+            </p>
+        </div>
+    </header>
+
+<div class="container py-5">
+  <h1 class="mb-4">Éditeur CV — Anas</h1>
+
+  <div class="row">
+    <!-- Édition -->
+    <div class="col-md-6">
+      <h3>Édition</h3>
+
+      <h5>Profil</h5>
+      <div id="profile" class="editor" contenteditable="true"></div>
+
+      <h5 class="mt-3">Expérience</h5>
+      <div id="experience" class="editor" contenteditable="true"></div>
+
+      <h5 class="mt-3">Formation</h5>
+      <div id="education" class="editor" contenteditable="true"></div>
+
+      <h5 class="mt-3">Compétences</h5>
+      <div id="skills" class="editor" contenteditable="true"></div>
+
+      <h5 class="mt-3">Projets</h5>
+      <div id="projects" class="editor" contenteditable="true"></div>
+
+      <h5 class="mt-3">Langues</h5>
+      <div id="languages" class="editor" contenteditable="true"></div>
+
+      <h5 class="mt-3">Centres d'intérêt</h5>
+      <div id="interests" class="editor" contenteditable="true"></div>
+
+      <h5 class="mt-3">Contact</h5>
+      <div id="contact" class="editor" contenteditable="true"></div>
+
+      <button id="saveBtn" class="btn btn-primary mt-4 w-100">💾 Sauvegarder mon CV</button>
+      <button id="pdfBtn" class="btn btn-success mt-2 w-100">📄 Exporter en PDF (mode impression)</button>
+    </div>
+
+    <!-- Preview -->
+    <div class="col-md-6">
+      <h3>Preview en temps réel</h3>
+      <div id="preview" class="preview"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Preview live
+const editors = document.querySelectorAll(".editor");
+const preview = document.getElementById("preview");
+
+function updatePreview() {
+  preview.innerHTML = "";
+  editors.forEach(e => {
+    const section = document.createElement("section");
+    section.innerHTML = e.innerHTML;
+    console.log('section', section);
+    preview.appendChild(section);
+  });
+}
+editors.forEach(e => e.addEventListener("input", updatePreview));
+
+// Sauvegarde CV
+document.getElementById("saveBtn").addEventListener("click", async () => {
+  const data = {};
+  data['user']=1;
+  editors.forEach(e => { data[e.id] = e.innerHTML; });
+
+  const res = await fetch("/save-cv", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+console.log(JSON.stringify(data));
+  if (res.ok) alert("✅ CV sauvegardé !");
+  else alert("❌ Erreur lors de la sauvegarde");
+});
+
+// Export PDF
+document.getElementById("pdfBtn").addEventListener("click", () => {
+  window.location.href = "/export-pdf";
+});
+
+// Charger CV existant
+async function loadCV() {
+  const res = await fetch("/get-cv");
+  if (!res.ok) return;
+  const data = await res.json();
+
+  for (const [section, content] of Object.entries(data)) {
+    const el = document.getElementById(section);
+    if (el) el.innerHTML = content;
+  }
+  updatePreview();
+}
+loadCV();
+</script>
+</body>
+</html>
